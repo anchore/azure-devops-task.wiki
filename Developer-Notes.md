@@ -30,6 +30,7 @@ Explanation:
 * `anchoreVersion` has a default value in the pipeline itself, however it does not carry over to a developers environment so it must be set.  
 * The `BUILD_SOURCESDIRECTORY` variable is an Azure Pipelines built-in variable that is used to get the directory of the repository. This must point to the `anchore-task/` directory.  
 
+Please reference `anchore-task/task.json` or the README for a list of the other variables offered within this task.
 
 In order to run the task use npm
 ```
@@ -38,16 +39,14 @@ npm run app
 
 # Publishing the Extension
 
-Please refer to [Microsoft documentation][2] for creating build and release tasks.
+Please refer to [Microsoft documentation](https://docs.microsoft.com/en-us/azure/devops/extend/develop/add-build-task?view=azure-devops) for creating build and release tasks.
 
-Everything should be set up for building and publishing the tasks. To do so you must increment the versions in
+Everything should be set up for building and publishing the tasks. To do so you must increment the version manually in
 ```
 anchore-task/task.json
 ```
 
-So that they match the next version of extension. Then when you are ready to build the extension to publish it, use the following command in the root of the project (where `vss-extension.json` is located).
-
-The extension is packaged up in a `.vsix` file. This file must be uploaded to the Marketplace and can be done so manually or using the `tfx` utility.
+So that it matches the next version of extension. Then when you are ready to build the extension to publish it, use the `tfx` utility in the root of the project (where `vss-extension.json` is located). The extension is packaged up in a `.vsix` file. This file must be uploaded to the Marketplace and can be done so manually or automatically using the `tfx` utility.
 
 To simply create the `.vsix` file for manual upload use
 ```
@@ -58,3 +57,10 @@ If you would like to create *and* publish the extension you can use
 ```
 tfx extension publish --rev-version
 ```
+
+
+# Useful Links
+
+* [Microsoft Tutorial for Creating Extensions](https://docs.microsoft.com/en-us/azure/devops/extend/develop/add-build-task?view=azure-devops)
+* [Extension Manifest Reference (ex. vss-extenstion.json)](https://docs.microsoft.com/en-us/azure/devops/extend/develop/manifest?view=azure-devops)
+* [Azure DevOps SDK](https://github.com/microsoft/azure-pipelines-task-lib)
