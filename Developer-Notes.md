@@ -58,6 +58,8 @@ If you would like to create *and* publish the extension you can use
 tfx extension publish --rev-version
 ```
 
+You will need a PAT which can be generated following [these instructions](https://docs.microsoft.com/en-us/azure/devops/extend/publish/command-line?view=azure-devops)
+
 
 # Useful Links
 
